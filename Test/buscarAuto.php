@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Auto</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .formulario-container { background-color: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); width: 100%; max-width: 400px; box-sizing: border-box; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: #555; }
+        input[type="text"], input[type="submit"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        input[type="submit"] { background-color: #007BFF; color: white; border: none; cursor: pointer; font-weight: 600; transition: background-color 0.3s ease; }
+        input[type="submit"]:hover { background-color: #0056b3; }
+        .mensaje-error { color: #d9534f; margin-top: 5px; font-size: 14px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="formulario-container">
+        <h1>Buscar Auto por Patente</h1>
+        <form id="form-buscar-auto" action="accionBuscarAuto.php" method="POST">
+            <div class="form-group">
+                <label for="patente">Número de Patente:</label>
+                <input type="text" id="patente" name="patente" required>
+                <div id="error-patente" class="mensaje-error">La patente es obligatoria.</div>
+            </div>
+            <input type="submit" value="Buscar">
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('form-buscar-auto').addEventListener('submit', function(event) {
+            const patenteInput = document.getElementById('patente');
+            const errorDiv = document.getElementById('error-patente');
+            
+            if (patenteInput.value.trim() === '') {
+                event.preventDefault(); // Evita el envío si el campo está vacío
+                errorDiv.style.display = 'block';
+            } else {
+                errorDiv.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
